@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Finance Quiz Pro - Christmas Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --smart-green: #15803d;
+            --smart-red: #dc2626;
+            --smart-orange: #f97316;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #16a34a, #14532d);
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--smart-orange), var(--smart-red));
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-gradient:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 30px rgba(220, 38, 38, 0.4);
+        }
+
+        .option-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option-card:hover {
+            border-color: var(--smart-orange);
+            background: rgba(249, 115, 22, 0.05);
+            transform: translateX(10px);
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .snow-particle {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div id="app" class="max-w-xl w-full">
+        <div id="main-card" class="glass-card rounded-[2.5rem] overflow-hidden animate__animated animate__fadeIn">
+            
+            <div id="header" class="bg-white px-8 pt-8 pb-4 flex justify-between items-center">
+                <img src="logo.jfif" alt="Smart Finance" class="h-12 object-contain">
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Booth Promo</span>
+                </div>
+            </div>
+
+            <div id="tracker" class="px-8 mb-4 hidden">
+                <div class="flex justify-between text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-tighter">
+                    <span>Progres Kuis</span>
+                    <span id="step-count">1/3</span>
+                </div>
+                <div class="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full w-0 transition-all duration-700 ease-out" style="background: linear-gradient(to right, #f97316, #dc2626)"></div>
+                </div>
+            </div>
+
+            <div id="content-area" class="p-8 pt-4">
+                
+                <div id="screen-welcome" class="text-center animate__animated animate__fadeIn">
+                    <div class="mb-6 relative inline-block">
+                        <div class="absolute inset-0 bg-smart-green blur-3xl opacity-20 rounded-full floating"></div>
+                        <img src="logo.jfif" alt="Smart Finance" class="w-48 h-48 object-contain relative floating mx-auto rounded-3xl">
+                    </div>
+                    <h1 class="text-4xl font-black text-gray-800 mb-3 leading-tight tracking-tight">Cerdas Bersama <br><span class="text-smart-green">Smart Finance</span></h1>
+                    <p class="text-gray-500 mb-8 text-sm leading-relaxed">Uji pengetahuan Anda & klaim kado Natal di Booth kami!</p>
+                    
+                    <button onclick="changeScreen('screen-quiz')" class="btn-gradient w-full py-5 rounded-2xl text-white font-black text-lg shadow-xl uppercase tracking-widest active:scale-95 transition-all">
+                        Mulai Tantangan <i class="fas fa-gift ml-2"></i>
+                    </button>
+                </div>
+
+                <div id="screen-quiz" class="hidden animate__animated animate__fadeIn">
+                    <div id="q-image-box" class="mb-6 rounded-3xl overflow-hidden h-44 shadow-inner bg-gray-100">
+                        <img id="q-image" src="" class="w-full h-full object-cover">
+                    </div>
+                    <h2 id="q-text" class="text-xl font-bold text-gray-800 mb-6 leading-snug">Memuat...</h2>
+                    <div id="options-list" class="space-y-3"></div>
+                </div>
+
+                <div id="screen-form" class="hidden animate__animated animate__fadeIn">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-smart-green">
+                            <i class="fas fa-trophy text-3xl text-smart-green"></i>
+                        </div>
+                        <h2 class="text-2xl font-black text-gray-800">Sikit Lagi!</h2>
+                        <p class="text-gray-500 text-sm">Data Anda akan dikirim ke sistem untuk klaim reward</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <input type="text" id="name" placeholder="Nama Sesuai KTP" class="w-full p-5 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none font-semibold focus:border-smart-green">
+                        <input type="tel" id="phone" placeholder="Nomor WhatsApp" class="w-full p-5 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none font-semibold focus:border-smart-green">
+                        
+                        <button onclick="finishQuiz()" class="btn-gradient w-full py-5 rounded-2xl text-white font-black text-lg shadow-xl uppercase tracking-widest mt-4">
+                            Kirim & Lihat Skor <i class="fab fa-whatsapp ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="screen-result" class="hidden animate__animated animate__zoomIn text-center">
+                    <div class="w-36 h-36 rounded-full bg-white border-[10px] border-smart-green flex items-center justify-center shadow-2xl mx-auto mb-6">
+                        <div>
+                            <span id="final-score" class="text-5xl font-black text-smart-green">0</span>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase">Skor</p>
+                        </div>
+                    </div>
+                    <h2 class="text-3xl font-black text-gray-800 mb-2">Terima Kasih!</h2>
+                    <p class="text-gray-500 mb-8 px-4 text-sm">Data telah terkirim. Tunjukkan layar ini ke petugas.</p>
+                    
+                    <div class="bg-gray-900 p-8 rounded-[2rem] shadow-2xl mb-8">
+                        <p class="text-[10px] text-orange-400 font-black uppercase mb-3">Kode Unik</p>
+                        <h3 id="promo-code" class="text-4xl font-mono font-black text-white">SF-XMAS</h3>
+                    </div>
+                    <button onclick="location.reload()" class="text-gray-400 font-bold text-xs">ULANGI KUIS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- KONFIGURASI WHATSAPP ANDA ---
+        const MY_WHATSAPP = "6281247422083"; //
+
+        const quizData = [
+            { q: "Apa keunggulan Smart Finance?", img: "https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=800", options: ["Proses Kilat & Transparan", "Banyak Biaya Sembunyi", "Syarat Sulit"], correct: 0 },
+            { q: "Produk paling populer?", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800", options: ["Alat Masak", "Mobil & Motor (BPKB)", "Perabot"], correct: 1 },
+            { q: "Kantor Papua ada di mana?", img: "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=800", options: ["Hanya Jakarta", "Sorong & Jayapura", "Hanya Manokwari"], correct: 1 }
+        ];
+
+        let currentIdx = 0; let score = 0;
+
+        function changeScreen(id) {
+            ['screen-welcome', 'screen-quiz', 'screen-form', 'screen-result'].forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            if(id === 'screen-quiz') { document.getElementById('tracker').classList.remove('hidden'); loadQuestion(); }
+        }
+
+        function loadQuestion() {
+            const data = quizData[currentIdx];
+            document.getElementById('step-count').innerText = `${currentIdx + 1}/${quizData.length}`;
+            document.getElementById('q-text').innerText = data.q;
+            document.getElementById('q-image').src = data.img;
+            const list = document.getElementById('options-list');
+            list.innerHTML = '';
+            data.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "option-card w-full text-left p-5 bg-white border-2 border-gray-100 rounded-[1.25rem] font-bold text-gray-700 flex justify-between items-center";
+                btn.innerHTML = `<span>${opt}</span><div class="w-6 h-6 rounded-full border-2 border-gray-200"></div>`;
+                btn.onclick = () => handleAnswer(i);
+                list.appendChild(btn);
+            });
+            document.getElementById('progress-bar').style.width = `${(currentIdx / quizData.length) * 100}%`;
+        }
+
+        function handleAnswer(idx) {
+            if(idx === quizData[currentIdx].correct) score += (100 / quizData.length);
+            currentIdx++;
+            setTimeout(() => {
+                if(currentIdx < quizData.length) loadQuestion();
+                else changeScreen('screen-form');
+            }, 500);
+        }
+
+        function finishQuiz() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const finalScore = Math.round(score);
+            const promoCode = "SF-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+
+            if(!name || !phone) { alert("Lengkapi data!"); return; }
+
+            // Menampilkan hasil di layar
+            document.getElementById('final-score').innerText = finalScore;
+            document.getElementById('promo-code').innerText = promoCode;
+            changeScreen('screen-result');
+            document.getElementById('tracker').classList.add('hidden');
+
+            // KIRIM KE WHATSAPP
+            const text = `*DATA KUIS SMART FINANCE*%0A%0A` +
+                         `*Nama:* ${name}%0A` +
+                         `*WA User:* ${phone}%0A` +
+                         `*Skor:* ${finalScore}%0A` +
+                         `*Kode:* ${promoCode}`;
+            
+            // Membuka WA di tab baru
+            setTimeout(() => {
+                window.open(`https://wa.me/${MY_WHATSAPP}?text=${text}`, '_blank');
+            }, 1500);
+        }
+
+        // Salju
+        function createSnow() {
+            const snow = document.createElement('div');
+            snow.classList.add('snow-particle');
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.top = '-10px';
+            snow.style.width = Math.random() * 5 + 2 + 'px';
+            snow.style.height = snow.style.width;
+            document.body.appendChild(snow);
+            snow.animate([{ transform: 'translateY(0)', opacity: 0.8 }, { transform: 'translateY(100vh)', opacity: 0 }], { duration: Math.random() * 3000 + 2000 });
+            setTimeout(() => snow.remove(), 5000);
+        }
+        setInterval(createSnow, 300);
+    </script>
+</body>
+</html>
